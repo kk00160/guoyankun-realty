@@ -28,6 +28,8 @@ export default function AdminNav({ tabs, brand }: { tabs: AdminEntry[]; brand: s
       <div className="console-bar-top">
         <Link className="console-brand" href="/admin">
           <span className="console-dot" aria-hidden="true" />
+          {/* 品牌房子標誌。只在 .theme-akun 底下顯示（買方頁沒有這條導覽列）。 */}
+          <img className="console-logo" src="/site/img/logo-house.webp" alt="" />
           {brand}
         </Link>
         <div className="console-bar-actions">

@@ -13,8 +13,9 @@ import { PROFILE } from "@/lib/profile";
  *    交給 client component 自己算的話，畫面會先出現正確的分頁，
  *    然後在 hydration 之後被抹掉，只剩「控台」。這個 bug 實際發生過。
  *
- * 外面那層 .theme-latte 是配色（暖白＋深綠＋大圓角，見 globals.css）。
- * 後台與買方頁共用同一套，客戶看到的跟你自己看到的是同一個品牌。
+ * 外面那層 .theme-latte 是版型（大圓角、不畫外框，見 globals.css），
+ * 再疊 .theme-akun 換成新版官網的品牌色與圓體字（2026-12-15）。
+ * /tour 買方頁只有 .theme-latte，所以不受後台換色影響。
  *
  * 包在這裡而不是寫進 :root，是因為名片站首頁跟這裡共用同一組變數名稱 ——
  * 改 :root 等於連首頁的紫綠 CIS 一起換掉。包成容器之後，/admin 底下
@@ -22,7 +23,12 @@ import { PROFILE } from "@/lib/profile";
  */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="theme-latte">
+    <div className="theme-latte theme-akun">
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Huninn&display=swap"
+        precedence="default"
+      />
       <AdminNav tabs={adminTabs()} brand={`${PROFILE.name}房仲控台`} />
       {children}
     </div>

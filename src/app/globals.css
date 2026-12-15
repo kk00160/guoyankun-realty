@@ -1511,6 +1511,11 @@ a {
   margin: 0;
 }
 
+/* 奇數個時最後一格跨滿整列，不要讓它孤零零占半邊看起來像漏排版。 */
+.console-stats div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .console-stats div {
   background: var(--a-inset);
   border-radius: var(--a-radius-sm);
@@ -1681,6 +1686,49 @@ a {
   background: var(--a-card);
   border-color: transparent;
   color: var(--a-ink);
+}
+
+/* --- 帶看紀錄的抬頭（可以改） --- */
+
+.title-edit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* 輸入框要跟 h1 一樣大。小一號的話按下「改抬頭」整列會往上縮一下，
+   看起來像畫面跳掉了。 */
+.title-edit input {
+  flex: 1 1 320px;
+  min-width: 0;
+  font: inherit;
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--a-ink);
+  background: var(--a-card);
+  border: 1px solid var(--a-line-strong);
+  border-radius: var(--a-radius-sm);
+  padding: 4px 14px;
+}
+
+.title-edit input:focus {
+  outline: none;
+  border-color: var(--gold-500);
+}
+
+/* 抬頭旁邊的按鈕是配角，不要跟 h1 一樣高。 */
+.title-edit .button,
+.title-edit .button-secondary {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 14px;
+  box-shadow: none;
+  flex: 0 0 auto;
+}
+
+.title-hint {
+  font-size: 13px;
 }
 
 .stat-grid {
@@ -2003,6 +2051,26 @@ a {
     width: 100%;
   }
 
+  /* 上面那條是給「回帶看日記」那顆設計的。抬頭旁邊那兩顆要留在同一行，
+     撐滿整行的話標題跟按鈕會變成三層，手機上整頁被頂下去。 */
+  .title-edit .button,
+  .title-edit .button-secondary {
+    width: auto;
+  }
+
+  .title-edit input {
+    font-size: 22px;
+  }
+
+  .heading-actions {
+    width: 100%;
+  }
+
+  /* 手機上網址與按鈕疊成兩行 —— 擠在一行的話網址只剩四五個字看得到。 */
+  .link-paste {
+    flex-direction: column;
+  }
+
   .tag-row {
     justify-content: flex-start;
   }
@@ -2122,6 +2190,125 @@ a {
   border-radius: var(--a-radius);
   padding: 24px;
   margin-bottom: 18px;
+}
+
+/* --- 貼連結新增案源 --- */
+
+/* 標題右邊兩顆按鈕（貼連結／自己打一筆）。窄螢幕上疊成兩行，由下面的 media query 接手。 */
+.heading-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* 網址一行、按鈕在右。輸入框吃掉剩下的寬度 —— 刊登網址都很長，
+   讓他看得到自己貼的是哪一條比按鈕對齊重要。 */
+.link-paste {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.link-paste input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: var(--a-radius-sm);
+  border: none;
+  background: var(--a-inset);
+  color: var(--a-ink);
+  padding: 8px 12px;
+  font: inherit;
+  font-weight: 500;
+}
+
+.link-paste input:focus {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 1px;
+}
+
+.link-paste .button {
+  flex: 0 0 auto;
+}
+
+/* 「對方不讓抓？改貼整頁文字」—— 平常用不到，所以做成一句話而不是一顆按鈕。 */
+.link-plain {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--a-muted);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-paste-text {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  border-radius: var(--a-radius-sm);
+  border: none;
+  background: var(--a-inset);
+  color: var(--a-ink);
+  padding: 12px;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.link-paste-text:focus {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 1px;
+}
+
+/* 帶看日記裡那一條「貼連結加一間」。跟上面那排按鈕同一塊視覺層，所以不另外包卡片。 */
+.tour-add-link {
+  margin: -6px 0 18px;
+}
+
+/* 收起來的時候只有一顆按鈕加一句說明，不要佔掉搜尋的位置。 */
+.paste-link-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.paste-link-note {
+  color: var(--a-muted);
+  font-size: 14px;
+}
+
+.link-paste-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.link-paste-tour {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--a-muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.link-paste-tour select {
+  min-height: 40px;
+  border-radius: var(--a-radius-sm);
+  border: none;
+  background: var(--a-inset);
+  color: var(--a-ink);
+  padding: 8px 11px;
+  font: inherit;
+  font-weight: 500;
 }
 
 .manual-form-hint {
@@ -2298,6 +2485,17 @@ a {
 .tag-warn {
   border-color: #e8c4c8;
   color: #8f2f3b;
+}
+
+/* 已下架／待確認：買方頁看不到這一間。要比 tag-warn 更明顯，
+   因為它講的不是「資料缺一角」，是「這一間根本不會出現在買方眼前」。 */
+.tag-danger {
+  border-color: #d98a94;
+  background: #f8e6e8;
+  color: #8f2f3b;
+  font-weight: 700;
+  margin-left: 8px;
+  vertical-align: middle;
 }
 
 .review-box {
@@ -3139,6 +3337,2038 @@ a {
   }
 }
 
+/* ---------------------------------------------------------------
+   一鍵轉換物調表
+   --------------------------------------------------------------- */
+
+/* ---- 上傳 ---- */
+
+.survey-drop {
+  background: var(--a-card);
+  border: 2px dashed var(--a-line-strong);
+  border-radius: var(--a-radius);
+  padding: 34px 24px;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.survey-drop:hover {
+  border-color: var(--gold-500);
+  background: var(--a-accent-soft);
+}
+
+.survey-drop[data-busy="true"] {
+  border-style: solid;
+  border-color: var(--gold-500);
+  background: var(--a-accent-soft);
+}
+
+/* 檔案輸入框藏起來但「還在版面上」。用 display:none 的話，
+   Safari 有時候不會把 label 的點擊轉給它。 */
+.survey-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.survey-drop-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.survey-drop[data-busy="true"] .survey-drop-label {
+  cursor: progress;
+}
+
+.survey-drop-label b {
+  font-size: 17px;
+  color: var(--a-ink);
+}
+
+.survey-drop-label span {
+  font-size: 13px;
+  color: var(--a-muted);
+  line-height: 1.7;
+}
+
+.survey-warn {
+  background: #fdf4e7;
+  border: 1px solid #e8d5b5;
+  border-radius: var(--a-radius-sm);
+  padding: 14px 18px;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--a-ink);
+}
+
+.survey-warn code {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 12.5px;
+}
+
+/* 說明用的，不是警告。用卡片底而不是琥珀底 ——
+   琥珀色在這一頁的意思是「這裡有事要處理」，用來講「這樣就對了」會磨掉它的效力。 */
+.survey-note {
+  background: var(--a-card);
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius-sm);
+  padding: 14px 18px;
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--a-muted);
+}
+
+.survey-note b {
+  color: var(--a-ink);
+}
+
+/* 核對頁的提醒是一行一句（一次讀檔可能有好幾件事要講），
+   ⚠️ 但這裡不可以在 .survey-note 上用 display:grid 讓它自己換行 ——
+   同一個 class 在案件列表那頁裝的是一整段散文，格線會把裡面的
+   <b> 和 <code> 各自推成獨立一列，整段話變成階梯狀。只讓 span 換行。 */
+.survey-note > span {
+  display: block;
+}
+
+.survey-note > span + span {
+  margin-top: 6px;
+}
+
+.survey-note code {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 12.5px;
+}
+
+.survey-drop-extra {
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* ---- 只看某幾格 ---- */
+
+.survey-views {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 4px 0 18px;
+}
+
+.survey-views button {
+  background: var(--a-card);
+  border: 1px solid var(--a-line);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-size: 13.5px;
+  color: var(--a-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.survey-views button:hover {
+  border-color: var(--gold-500);
+  color: var(--a-ink);
+}
+
+.survey-views button[data-on="true"] {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: #fff;
+}
+
+.survey-views span {
+  font-size: 12.5px;
+  color: var(--a-muted);
+}
+
+.survey-views .link-button {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-size: 12.5px;
+  color: var(--gold-500);
+  text-decoration: underline;
+}
+
+.survey-views .link-button:hover {
+  color: var(--gold-600, var(--gold-500));
+}
+
+/* ---- 清單 ---- */
+
+.survey-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.survey-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--a-card);
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius-sm);
+  padding: 18px 22px;
+}
+
+.survey-row-main {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.survey-row-main a {
+  color: var(--a-ink);
+  text-decoration: none;
+  font-size: 16px;
+}
+
+.survey-row-main a:hover {
+  color: var(--gold-500);
+}
+
+.survey-row-meta {
+  font-size: 12.5px;
+  color: var(--a-muted);
+  overflow-wrap: anywhere;
+}
+
+.survey-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.survey-badge[data-tone="ok"] {
+  background: var(--a-accent-soft);
+  color: var(--gold-500);
+}
+
+.survey-badge[data-tone="wait"] {
+  background: #fdf4e7;
+  color: #9a6a1f;
+}
+
+/* 還不能用的（例如樂屋網還沒接上）：灰的，不是警告色 —— 那不是他要處理的事。 */
+.survey-badge[data-tone="off"] {
+  background: var(--a-inset);
+  color: var(--a-muted);
+}
+
+.survey-row-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.button-ghost {
+  background: none;
+  border: none;
+  color: var(--a-muted);
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+.button-ghost:hover {
+  color: var(--red-600);
+  background: rgba(189, 61, 74, 0.07);
+}
+
+/* ---- 核對頁 ---- */
+
+.survey-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: #fdf4e7;
+  border: 1px solid #e8d5b5;
+  border-radius: var(--a-radius);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+}
+
+/* 核對完了就從「提醒」變成「放行」。顏色是這一頁最主要的回饋。 */
+.survey-progress[data-ready="true"] {
+  background: var(--a-accent-soft);
+  border-color: #cbdccf;
+}
+
+.survey-progress b {
+  display: block;
+  font-size: 16px;
+  color: var(--a-ink);
+}
+
+.survey-progress span {
+  font-size: 12.5px;
+  color: var(--a-muted);
+}
+
+.survey-progress-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.survey-checks {
+  background: #fdecec;
+  border: 1px solid #f0c7c7;
+  border-radius: var(--a-radius-sm);
+  padding: 16px 22px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.survey-checks ul {
+  margin: 8px 0;
+  padding-left: 20px;
+  line-height: 1.9;
+}
+
+.survey-checks > span {
+  font-size: 12.5px;
+  color: var(--a-muted);
+}
+
+.survey-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  background: var(--a-card);
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius);
+  padding: 22px 24px;
+  margin-bottom: 22px;
+}
+
+.survey-meta label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.survey-meta small {
+  font-size: 12px;
+  color: var(--a-muted);
+  line-height: 1.7;
+}
+
+.survey-group {
+  margin-bottom: 26px;
+}
+
+.survey-group h2 {
+  font-size: 15px;
+  color: var(--a-muted);
+  font-weight: 600;
+  margin: 0 0 12px 4px;
+  letter-spacing: 0.08em;
+}
+
+.survey-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 14px;
+}
+
+.survey-field {
+  background: var(--a-card);
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius-sm);
+  padding: 16px 18px;
+  /* 左邊那條是狀態燈。整格換底色會讓畫面太花，只染一條就夠認。 */
+  border-left: 4px solid var(--a-line);
+}
+
+.survey-field[data-state="wait"] {
+  border-left-color: #e0a640;
+  background: #fffaf2;
+}
+
+.survey-field[data-state="ok"] {
+  border-left-color: var(--gold-500);
+}
+
+.survey-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.survey-field-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--a-ink);
+}
+
+.survey-field-label em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--a-muted);
+}
+
+.survey-check {
+  flex-shrink: 0;
+  border: 1px solid var(--a-line-strong);
+  background: var(--a-card);
+  color: var(--a-muted);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.survey-check[data-on="true"] {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: #fff;
+}
+
+.survey-check:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.survey-field input,
+.survey-field select,
+.survey-field textarea {
+  width: 100%;
+  border: 1px solid var(--a-line-strong);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--a-ink);
+  background: var(--a-card);
+}
+
+.survey-field textarea {
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.survey-field-problem {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--red-600);
+}
+
+.survey-field-source,
+.survey-field-hint {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: var(--a-muted);
+}
+
+/* ---- 刊登稿（/admin/surveys/[id]/post）----
+   用法是另一個分頁開著 591／樂屋網，這邊按複製那邊貼上。
+   所以複製鈕要大、成功要看得到；值要比標籤醒目（他是在找「要貼的那個數字」）。 */
+
+.post-howto {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--a-muted);
+}
+
+.post-howto b {
+  color: var(--a-ink);
+}
+
+.post-blocked {
+  background: var(--a-card);
+  border-radius: var(--a-radius);
+  padding: 26px 28px;
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+}
+
+.post-blocked b {
+  font-size: 17px;
+}
+
+.post-blocked p {
+  margin: 0;
+  line-height: 1.8;
+  color: var(--a-muted);
+}
+
+.post-warnings {
+  background: #fffaf2;
+  border-radius: var(--a-radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 22px;
+}
+
+.post-warnings p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #8a5a12;
+}
+
+.post-block {
+  margin-bottom: 28px;
+}
+
+.post-block h2 {
+  font-size: 15px;
+  color: var(--a-muted);
+  font-weight: 600;
+  margin: 0 0 12px 4px;
+  letter-spacing: 0.08em;
+}
+
+.post-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.post-block-head h2 {
+  margin: 0 0 0 4px;
+}
+
+.post-titles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.post-title {
+  background: var(--a-card);
+  border-radius: var(--a-radius-sm);
+  padding: 16px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.post-title-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.post-title-head em {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--a-muted);
+}
+
+.post-title-head em[data-over="true"] {
+  color: var(--red-600);
+  font-weight: 600;
+}
+
+.post-title p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--a-ink);
+  line-height: 1.6;
+}
+
+.post-description {
+  margin: 0;
+  background: var(--a-card);
+  border-radius: var(--a-radius-sm);
+  padding: 20px 22px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--a-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.post-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.post-field {
+  background: var(--a-card);
+  border-radius: var(--a-radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.post-field > div {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.post-field-label {
+  font-size: 12.5px;
+  color: var(--a-muted);
+}
+
+.post-field-value {
+  font-size: 16px;
+  color: var(--a-ink);
+  word-break: break-word;
+}
+
+.post-field small {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--a-muted);
+}
+
+.post-copy {
+  flex-shrink: 0;
+  border: none;
+  background: var(--gold-500);
+  color: #fff;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  justify-self: start;
+}
+
+.post-copy[data-on="true"] {
+  background: var(--a-ink);
+}
+
+/* ---- 上架頁的三步（/admin/posting/[id]）---- */
+
+.post-card {
+  background: var(--a-card);
+  border-radius: var(--a-radius);
+  padding: 22px 24px;
+}
+
+.post-card h2 {
+  margin-left: 0;
+}
+
+.post-block h2 {
+  display: flex;
+  align-items: center;
+}
+
+/* 步驟編號。圓點而不是表情符號（見 AdminIcon 開頭的理由）。 */
+.post-step {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-right: 10px;
+  border-radius: 999px;
+  background: var(--gold-500);
+  color: #fff;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.post-block h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--a-muted);
+  margin: 22px 0 10px 4px;
+}
+
+.post-block-head h3 {
+  margin: 0 0 0 4px;
+}
+
+.post-block-head:has(h3) {
+  margin-top: 22px;
+}
+
+.post-block-lead {
+  margin: -4px 0 6px 4px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--a-muted);
+}
+
+.post-heading-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 內文太長先折起來，底下漸層淡出 —— 看得出「還有」，又不用捲很久才到上架按鈕。 */
+.post-description[data-folded="true"] {
+  max-height: 15em;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+
+.post-unfold {
+  margin: 6px 0 0;
+}
+
+.post-platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.post-platform {
+  background: var(--a-card);
+  border-radius: var(--a-radius);
+  padding: 22px 24px;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.post-platform header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.post-platform header b {
+  font-size: 18px;
+  color: var(--a-ink);
+}
+
+/* 整頁最重要的一顆，所以最大、滿版寬。 */
+.post-launch {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background: var(--gold-500);
+  color: #fff;
+  padding: 14px 20px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.post-launch:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.post-launch-hint {
+  margin: -6px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--a-muted);
+}
+
+/* 還沒裝「一鍵上架 591」擴充功能時的說明。暖黃底：不是錯誤，是「先做這件事」。 */
+.post-install {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--a-radius-sm);
+  background: #fffaf2;
+  color: #6b4a14;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.post-install p {
+  margin: 0;
+}
+
+.post-install small {
+  display: block;
+  font-size: 12px;
+  color: var(--a-muted);
+}
+
+.post-launched {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--a-radius-sm);
+  background: var(--a-accent-soft);
+  color: var(--gold-500);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.post-launched a {
+  color: inherit;
+}
+
+.post-first summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--a-ink);
+}
+
+.post-first p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--a-muted);
+}
+
+.post-platform-note {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--a-muted);
+}
+
+.post-platform-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.post-platform-small {
+  font-size: 12px;
+  color: var(--a-muted);
+}
+
+.post-posted {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-500);
+}
+
+/* ---- 上架清單（/admin/posting）---- */
+
+.posting-group {
+  margin: 30px 0 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--a-muted);
+}
+
+.posting-group + .survey-list,
+.posting-group + .empty-note {
+  margin-top: 12px;
+}
+
+.posting-group-lead {
+  margin: 6px 0 0 4px;
+  font-size: 13px;
+  color: var(--a-muted);
+}
+
+.posting-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.posting-blank {
+  display: grid;
+  gap: 6px;
+  justify-items: end;
+}
+
+/* ---- 每篇文案最下面的固定內容 ---- */
+
+.posting-signature {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.posting-signature-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.posting-signature-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--a-muted);
+}
+
+.posting-signature-lead {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--a-muted);
+}
+
+.posting-signature textarea,
+.post-custom textarea,
+.post-custom input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--a-line-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--a-ink);
+  background: var(--a-card);
+  resize: vertical;
+}
+
+.posting-signature-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--a-muted);
+}
+
+.posting-signature-foot > div {
+  display: flex;
+  gap: 8px;
+}
+
+.posting-signature-text {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: var(--a-radius-sm);
+  background: var(--a-inset);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--a-ink);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---- 上架頁：自己寫的文案 ---- */
+
+.post-custom {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 20px 22px;
+  border-radius: var(--a-radius);
+  background: var(--a-card);
+}
+
+.post-custom label {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--a-muted);
+}
+
+.post-custom label > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.post-custom em {
+  font-style: normal;
+}
+
+.post-custom em[data-over="true"] {
+  color: var(--red-600);
+  font-weight: 600;
+}
+
+.post-custom-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--a-muted);
+}
+
+.post-custom-reset {
+  justify-self: start;
+  padding-left: 0;
+}
+
+/* ---- 上架頁：照片（物調表三張＋刊登照片，最多湊滿 591 的 30 張）---- */
+
+.post-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.post-gallery-item {
+  position: relative;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.post-gallery-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--a-radius-sm);
+  background: var(--a-card);
+}
+
+/* 591 的上傳順序。第 1 張是列表上的封面，所以編號要看得到。 */
+.post-gallery-no {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  min-width: 22px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.post-gallery-item figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--a-muted);
+}
+
+.post-gallery-item figcaption .button-ghost {
+  padding: 2px 4px;
+}
+
+/* 整格都是檔案選擇器（input 蓋滿、透明），所以點得到也拖得進來。 */
+.post-gallery-add {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 10px;
+  border: 2px dashed var(--a-line-strong);
+  border-radius: var(--a-radius-sm);
+  background: var(--a-card);
+  color: var(--gold-500);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+
+.post-gallery-add small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--a-muted);
+}
+
+.post-gallery-add input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.post-gallery-add[data-busy="true"] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+/* 內文預覽裡固定接上的兩段（經紀業資料、固定結尾）標淡，一眼看得出哪段是自己寫的。 */
+.post-desc-fixed {
+  color: var(--a-muted);
+}
+
+.post-desc-note {
+  margin: 8px 0 0 4px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--a-muted);
+}
+
+.post-desc-note a {
+  color: var(--gold-500);
+}
+
+.post-posting {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.post-posting-lead {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+  color: var(--a-muted);
+}
+
+.post-posting label,
+.post-choice {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--a-muted);
+}
+
+.post-posting input {
+  border: 1px solid var(--a-line-strong);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--a-ink);
+  background: var(--a-card);
+}
+
+.post-choice > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.post-choice button {
+  border: 1px solid var(--a-line-strong);
+  background: var(--a-card);
+  color: var(--a-ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.post-choice button[data-on="true"] {
+  background: var(--gold-500);
+  border-color: var(--gold-500);
+  color: #fff;
+}
+
+.post-missing {
+  background: #fffaf2;
+  border-radius: var(--a-radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: grid;
+  gap: 2px;
+  font-size: 13.5px;
+  color: #8a5a12;
+}
+
+.post-missing p {
+  margin: 0;
+}
+
+.post-missing span {
+  font-size: 12.5px;
+  margin-top: 4px;
+}
+
+.post-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--a-ink);
+}
+
+.post-steps li > small {
+  display: block;
+  font-size: 12px;
+  color: var(--a-muted);
+}
+
+.post-copy:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.post-fill-notes {
+  margin-top: 14px;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--a-muted);
+}
+
+.post-fill-notes p {
+  margin: 0;
+}
+
+.post-photo-note {
+  margin: -4px 0 12px 4px;
+  font-size: 12.5px;
+  color: var(--a-muted);
+}
+
+.post-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.post-photo {
+  display: grid;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--a-ink);
+  font-size: 13px;
+}
+
+.post-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--a-radius-sm);
+  background: var(--a-card);
+}
+
+/* ---- 列印用的物調表 ----
+
+   ⚠️ 這一整段是照阿坤手上那張紙做的，**刻意不遵守 .theme-latte 的規矩**。
+
+   那套規矩（暖白底、大圓角、白卡片不畫外框）是給螢幕看的。
+   照著做出來的第一版他的評語是「怎麼可以這麼醜」—— 因為那是一張很像網頁的物調表，
+   而這張紙要跟他那疊放在一起、遞到買方手上。所以這裡是：黑格線、細底線、紅色數字、明體。
+
+   ⚠️ 版面尺寸是**照他範本量出來的**，不是隨便挑的：
+   把他的 PDF 算成像素之後，那張表佔了 197mm × 280mm ——
+   也就是 A4 只留約 6.5mm 邊界。我原本用 14mm，做出來的表整整窄了 15mm、短了 40mm，
+   四邊一圈空白，看起來就是「小了一號」。這是他說「還是很醜」的主因。
+   現在改成 8mm（比他再保守一點，免得有些印表機印不到邊）：
+   · .ps-sheet 寬 194mm ＝ 210 減掉兩側各 8mm ＝ 733px
+   · 可用高度 281mm ≒ 1062px，整張表要塞在裡面
+*/
+
+.ps-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 28px 20px 60px;
+  background: #efeae2;
+  min-height: 100vh;
+}
+
+.ps-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: 194mm;
+  max-width: 100%;
+}
+
+.ps-blocked {
+  font-size: 13px;
+  color: #9a6a1f;
+  background: #fdf4e7;
+  border: 1px solid #e8d5b5;
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+
+.ps-sheet {
+  width: 194mm;
+  max-width: 100%;
+  background: #fff;
+  color: #000;
+  /**
+   * 微軟正黑體（2026-08-11 彥坤指定，整張表都用它）。
+   *
+   * ⚠️ 那是 Windows 的字型，macOS 上沒有。所以後面要接蘋果的黑體
+   * （PingFang TC → 蘋方），不然 macOS 會退到系統預設的襯線字，
+   * 印出來跟 Windows 上看到的完全是兩種味道，而兩邊都不會有錯誤訊息。
+   */
+  font-family:
+    "Microsoft JhengHei", "微軟正黑體", "PingFang TC", "Heiti TC", "Noto Sans TC",
+    "Hiragino Sans GB", sans-serif;
+  font-size: 11pt;
+  /* ⚠️ 1.2 不是隨手挑的：換成黑體之後行高比明體高，整張表多了 12px，
+     最壞情況只剩 2px 就要印成兩頁。這一行是最不影響外觀的收法。 */
+  line-height: 1.2;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ---- 表頭：金色帶 ＋ 隊徽 ---- */
+
+.ps-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  /**
+   * ⚠️ 金帶的高度是**表寬的 9.2%**，不是隨標題字級長出來的。
+   *
+   * 三份成品掃出來完全一致（金帶高 ÷ 表寬）：
+   *   總圖匯A1-5 9.23%　總圖匯B3-12 9.17%　皇普B5-13F 9.17%
+   * 換算到 733px ＝ **67.5px**。我原本讓它自己被內容撐開，只有 49.6px（6.8%），
+   * 少了 26% —— 那就是他說的「黃色的部分跟實際比例有落差」。
+   *
+   * 所以直接寫死高度，不要再讓它跟著字級浮動。
+   */
+  height: 67px;
+  padding: 0 26px;
+  /* 範本上那條金帶中間有一道斜的亮面。用漸層畫而不是切圖，
+     這樣寬度隨版面伸縮都不會有接縫。顏色是從範本上取樣的。 */
+  background:
+    linear-gradient(
+      100deg,
+      #b3a066 0%,
+      #b3a066 30%,
+      #d9ceae 46%,
+      #d9ceae 58%,
+      #c4b481 66%,
+      #b19e5c 100%
+    );
+  /**
+   * ⚠️ 金帶底下要留一條白，不要直接貼著表格。
+   * 掃描他的成品量到：金帶結束後有 8px 純白（換算 4px），再來才是表格的上緣線。
+   * 那條白是「標題」跟「資料」之間的呼吸，貼著就變成一整塊，很悶。
+   */
+  margin-bottom: 4px;
+}
+
+/* 隊徽也是量的：範本上白色那塊高 47px、左邊距 26～28px（換算後）。
+   我原本給 38px，在放大後的金帶裡會顯得縮在角落。 */
+.ps-logo {
+  height: 49px;
+  width: auto;
+  flex: none;
+}
+
+.ps-head h1 {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  /* 範本上的標題很大也很重，量起來約 22pt。這是整張紙第一眼看到的東西。 */
+  font-size: 22pt;
+  font-weight: 800;
+  color: #000;
+  letter-spacing: 0.02em;
+}
+
+/* ---- 格線 ---- */
+
+/**
+ * 表格的框線粗細是掃描他的成品量出來的（範本寬 1593px → 我們 733px，×0.46）：
+ *   外框 5px → 2.3px　　區塊之間／灰帶上下 3px → 1.4px
+ *   左右兩欄中間 1px → 1px　　照片欄左邊 2px → 1px
+ *   區塊名那條 3px → 1.5px　　頁尾綠線 7px → 3px
+ *
+ * ⚠️ **但實際印出來要用整數 px**（2026-08-11 彥坤：「外框線都要粗黑線」）。
+ * 量我自己輸出的 PDF 才看到問題：外框用 2px 的時候，**左邊印成 3 個裝置點、
+ * 右邊只印成 2 個**——同一條框左右不一樣粗；而 1.5px 的區塊線更慘，
+ * 有幾條被捨進成 1 個點（換算只剩 0.66px），淡到像鉛筆線。
+ * 小數點的邊框在點陣化時每一條各自進位，結果就是「有的黑有的灰」。
+ *
+ * 所以外框 3px、區塊之間與灰帶上下一律 2px，都是整數 ——
+ * 比範本粗一點點（2.3→3、1.4→2），但每一條都一樣黑、一樣粗。
+ */
+.ps-grid {
+  border: 3px solid #000;
+}
+
+/* 一個區塊＝左邊直排的區塊名 ＋ 中間欄位 ＋（有的話）右邊照片 */
+.ps-band {
+  display: flex;
+  align-items: stretch;
+  border-top: 2px solid #000;
+}
+
+/**
+ * 最上面那一條不要畫兩次。
+ * .ps-grid 自己有外框，第一個子元素再畫一條 border-top 就變成
+ * 「外框 3px ＋ 區塊線 2px」疊在一起 —— 實測印出來上緣比下緣粗一截。
+ */
+.ps-grid > *:first-child {
+  border-top: none;
+}
+
+/**
+ * 左邊那一直排區塊名。
+ *
+ * ⚠️ 四個字是**散在整個區塊高度**的（基 在最上面、料 在最下面），不是擠在中間。
+ * 所以字要一個一個拆成 span 再用 space-between 撐開 ——
+ * 用 letter-spacing 只能拉開固定間距，區塊變高的時候字會全部黏在中央。
+ */
+.ps-band-name {
+  flex: none;
+  /* 4.0% of 表寬，量出來的 */
+  width: 29px;
+  /* 2px 不是 1.5px —— 小數框線點陣化時會忽粗忽細，見上面「框線一律用整數」那一段 */
+  border-right: 2px solid #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11pt;
+  padding: 7px 0;
+}
+
+.ps-band-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ps-two {
+  display: grid;
+  /* 左欄比右欄寬一點點（量出來是 31.2% : 29.2%），不是對半分 */
+  grid-template-columns: 1.07fr 1fr;
+}
+
+/* ---- 一格 ---- */
+
+/**
+ * ⚠️ **區塊裡面不要畫橫線。**
+ *
+ * 這是他看了三版才講清楚的那件事（「不用像現在這麼滿版」）。
+ * 拿他十份成品逐一比對：每個區塊只有外框、中間一條直線分左右兩欄，
+ * **列與列之間完全沒有線** —— 撐起節奏的是每個值底下那一條短底線。
+ * 我原本每一格都畫滿框，等於在同一張紙上畫了三十幾條多餘的線，
+ * 看起來就是「擠」。留白是他的版面語言的一部分，不是沒做完。
+ */
+.ps-cell {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  /* 3px 不是 4px：那 1px ×29 格 ＝ 58px，正好是「共同學區六所學校換行」
+     加「案件特色寫滿五行」時不會擠到第二頁的餘裕。 */
+  padding: 3px 8px;
+  /**
+   * ⚠️ 這一格的高度直接決定會不會印成兩頁，改之前先量。
+   *
+   * 實測（2026-08-11，A4 扣掉 8mm 邊界 ＝ 1062px）：
+   *   一般情況（4 行特色）      995px，剩 67px
+   *   最壞情況（5 行特色＋共同學區六所學校換行）1047px，剩 15px
+   * 拿掉橫線那一版曾經量到 1066px —— 只多 4px，但會安靜地印成兩頁。
+   *
+   * 範本上一列是 29.5px（面積 118px÷4、基本資料 271px÷9），這裡給 28px ——
+   * 差的那 1.5px 肉眼看不出來，但 ×29 格換來 44px 的餘裕，
+   * 剛好夠吸收「案件特色寫滿五行」＋「共同學區六所學校換行」這種極端情況。
+   *
+   * ⚠️ 這一格是**用 min-height 撐的**，不是內容撐的 —— 想再壓縮就是動這個數字，
+   * 調 padding 沒有用（實測 4px→3px 整張表高度一點都沒變）。
+   */
+  min-height: 28px;
+  border-right: 1px solid #000;
+}
+
+/* 只留左右兩欄之間那一條直線 */
+.ps-two > .ps-cell:nth-child(2n),
+.ps-cell[data-wide="true"] {
+  border-right: none;
+}
+
+/**
+ * 標籤用 justify 撐開，不是 letter-spacing。
+ *
+ * 範本上是「登 記 總 建 坪 ：」—— 字距是被撐開的，但冒號緊貼最後一個字。
+ * 用 letter-spacing 的話最後一個字右邊也會多出一格空隙，整排冒號就對不齊了。
+ */
+.ps-label {
+  flex: none;
+  /* 80px：最長的標籤是五個字（登記總建坪、汽車位坪數、落地窗朝向），
+     9pt 的字一個 12px，加上撐開的字距與冒號剛好塞得下。
+     ⚠️ 窄一格就會換行，而換行會把那一列撐高 —— 三十幾格一起換行就多出一整頁。 */
+  width: 92px;
+  text-align: justify;
+  text-align-last: justify;
+  font-size: 10pt;
+  color: #000;
+}
+
+.ps-label::after {
+  content: "：";
+  /* 冒號不參與 justify，所以另外接上去 */
+  float: right;
+  margin-left: -0.2em;
+}
+
+.ps-value {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  /* 值坐在一條細底線上，像手寫表單。沒填的時候線還在。 */
+  border-bottom: 1px solid #555;
+  padding: 0 3px 2px;
+  font-size: 11pt;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/**
+ * 整行的格子（地址、學區、公園、市場）允許換行。
+ * ⚠️ 這幾格寧可把那一列撐高，也不要用刪節號把字切掉 ——
+ * 印在紙上的門牌少了半截，是這張表上最不能發生的事。
+ */
+.ps-cell[data-wide="true"] .ps-value {
+  white-space: normal;
+}
+
+.ps-value[data-tone="big"] {
+  font-size: 18pt;
+  font-weight: 700;
+  color: #c00000;
+  line-height: 1.15;
+}
+
+.ps-value[data-tone="red"] {
+  color: #c00000;
+}
+
+.ps-unit {
+  flex: none;
+  font-size: 10pt;
+}
+
+/* 價格那一列比較高，因為數字是大字。
+   ⚠️ 選 .ps-band-price 不要選 :first-child —— 周邊環境那個區塊
+   也是它那一列的第一個區塊，用 :first-child 會把學區那四格一起撐成 46px。 */
+/* 價格那一區在他的表上特別高，上下都留白。 */
+.ps-band-price .ps-cell {
+  min-height: 74px;
+  align-items: center;
+}
+
+/* ---- 勾選欄 ---- */
+
+/**
+ * 車位那一橫欄：**灰底**，上下各一條線，橫跨整張表（含照片欄）。
+ * 底色跟區塊之間的灰帶是同一個 #d9d9d9 —— 量他的成品取樣到的值。
+ *
+ * ⚠️ 這條橫欄是**兩格**，中間有一條直線，不是一條通到底的灰帶。
+ * 掃四份成品（總圖匯A1-5、北安路透天、皇普、威均峰澤）那條線都落在頁寬 63.5%，
+ * 也就是**照片欄的左邊界** —— 同一條線從上面一路接下來，斷在這裡就整張歪掉。
+ */
+.ps-strip {
+  display: flex;
+  align-items: stretch;
+  /* 灰底的格子上下都要粗黑線。下面那條靠後面 .ps-band 的 border-top 畫，
+     兩邊都是 2px，看起來才是同一條。 */
+  border-top: 2px solid #000;
+  background: #d9d9d9;
+  font-size: 10pt;
+  /* 範本 61px ×0.46 ＝ 28px，跟區塊之間的灰帶同高（他的表上兩者就是一樣厚） */
+  min-height: 28px;
+}
+
+.ps-strip-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 3px 10px;
+}
+
+.ps-strip-tail {
+  /* 跟照片欄同寬（259px），那條左邊線就會跟照片欄的邊界對在同一個 x */
+  flex: none;
+  width: 259px;
+  border-left: 1px solid #000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.ps-boxes {
+  display: inline-flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+/* 範本上那幾個選項是**攤開撐滿整格**的，不是擠在左邊 */
+.ps-strip-main .ps-boxes,
+.ps-strip-tail .ps-boxes {
+  flex: 1;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+/* ---- 基本資料：上下兩段 ---- */
+
+/**
+ * 這個區塊的照片**只跨上半段**（地址到深度），下半段的租金那幾列橫跨整張表。
+ *
+ * 掃他的成品量到的：照片欄那條直線在 y=1399 就停，
+ * 而租金那一段（y=1402→1530）的第三欄邊界才又接回同一個 x。
+ * 兩段中間是一條「1px 黑、1px 白、1.5px 黑」的雙線（範本 2/2/3px ×0.46）。
+ *
+ * ⚠️ 不要把 .ps-rent 搬回 .ps-band-body 裡面 —— 那樣照片會跟著整個區塊拉長，
+ * 第二張照片會比範本高出快三成。
+ */
+.ps-band-stack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ps-band-split {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #000;
+}
+
+/* ---- 租金那一塊（橫跨整張表） ---- */
+
+/**
+ * 三欄，兩列高。第三欄寬度**必須跟照片欄一樣**（259px）——
+ * 那條線是同一條，對不齊的話整張表最顯眼的地方就歪了。
+ */
+.ps-rent {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr 259px;
+  /* 上面那條雙線的第二筆（第一筆是 .ps-band-split 的 border-bottom，
+     中間留 1px 白靠 margin-top） */
+  margin-top: 1px;
+  border-top: 2px solid #000;
+}
+
+.ps-rent-a {
+  border-right: 1px solid #000;
+}
+
+.ps-rent-a .ps-cell {
+  border-right: none;
+}
+
+/* 租賃期間：標籤靠左置中，右邊兩列各自坐在一條底線上 */
+.ps-rent-b {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 8px;
+  border-right: 1px solid #000;
+}
+
+.ps-lease {
+  flex: 1;
+  min-width: 0;
+}
+
+.ps-lease-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 0;
+}
+
+.ps-rent-c {
+  display: flex;
+  flex-direction: column;
+  font-size: 10pt;
+}
+
+/* 範本上這兩列中間**確實有一條線**（掃到 y=1465、x=1075→1638）。
+   這是區塊裡唯一一條橫線，不是漏刪的。 */
+.ps-rent-c .ps-flag:first-child {
+  border-bottom: 1px solid #000;
+}
+
+.ps-flag {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  min-height: 28px;
+  white-space: nowrap;
+}
+
+/* 360°環景那一列在左欄，跟著左欄的內距走 */
+.ps-rent-a .ps-flag {
+  justify-content: flex-start;
+  padding: 0 8px 0 14px;
+  font-size: 10pt;
+}
+
+/* ---- 案件特色 ---- */
+
+.ps-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/**
+ * 特色也是「一行一條底線」，不是一格一個框。
+ *
+ * ⚠️ 一行 29px 不是 32px。範本上案件特色那一區是 119px 裝 4 行 ＝ 29.8px，
+ * 跟其他每一列一樣高 —— 我原本給 32px，等於這一區莫名其妙比別區鬆。
+ * 那多出來的 15px 正好是金帶要長高需要的空間。
+ */
+.ps-features li {
+  padding: 3px 14px;
+  min-height: 29px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.ps-features li span {
+  flex: 1;
+  border-bottom: 1px solid #555;
+  padding-bottom: 2px;
+  text-align: center;
+  font-size: 11pt;
+}
+
+/* ---- 區塊之間的灰帶 ---- */
+
+/**
+ * 區塊之間的灰帶。
+ * ⚠️ 28px 不是隨手給的 —— 掃他的成品量到 61px（換算 28px）。
+ * 我原本給 11px，等於把區塊全部擠在一起，那就是他說的「比例有點奇怪」。
+ */
+.ps-gap {
+  height: 28px;
+  background: #d9d9d9;
+  /* 上線 2px；下線是後面那個區塊的 border-top，也是 2px */
+  border-top: 2px solid #000;
+}
+
+/* ---- 一列：左邊好幾個區塊 ＋ 右邊一張照片 ---- */
+
+/**
+ * 範本上一張照片是**跨兩個區塊**的：
+ * 外觀照跨「價格＋面積」，格局圖跨「周邊環境＋案件特色」。
+ * 一個區塊配一張的話，價格那格右邊會空出一大塊白，而面積那區又整排撐到底，
+ * 兩邊對不齊 —— 一眼就看得出不是同一張表。
+ */
+.ps-row {
+  display: flex;
+  align-items: stretch;
+  /* 這條同時是上面那條灰帶的下線，所以要跟 .ps-gap 的上線一樣粗 */
+  border-top: 2px solid #000;
+}
+
+.ps-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 列自己已經有上框線了，裡面第一個區塊不要再畫一條 */
+.ps-row-main > .ps-band:first-child {
+  border-top: none;
+}
+
+/* ---- 右邊的照片欄 ---- */
+
+/**
+ * 照片跟資料並排，不要堆在最下面。
+ *
+ * 這是他範本原本的樣子，也是唯一塞得進一張 A4 的排法 ——
+ * 堆在下面那一版實測 703×1359，而 A4 扣掉邊界只有 688×1017，會印成兩頁。
+ */
+.ps-photo,
+.ps-plan {
+  flex: none;
+  /* 259px ＝ 表寬的 35.3%，掃描量出來的 */
+  width: 259px;
+  border-left: 1px solid #000;
+  margin: 0;
+  background: #fff;
+}
+
+/**
+ * ⚠️⚠️ **兩張照片一樣大，而且不是「把格子填滿」。**
+ *
+ * 2026-08-11 彥坤第三次指正這一欄（「第二張偏大、第一張偏小」）。
+ * 我原本讓照片撐滿整個格子，而上下兩個格子本來就不一樣高
+ * （價格＋面積 215px、基本資料上段 252px），於是兩張照片差了 17%。
+ *
+ * 掃他五份成品量**圖本身**（不是格子）的高度，換算到 733px 基準：
+ *   總圖匯A1-5（1695px 高解析）  外觀 194px　室內 193px
+ *   總圖匯B3-12                 191　　　　189
+ *   皇普B5-13F                  189　　　　190
+ * —— **兩張一樣大**，而且都是 4:3（422 ÷ 563 ＝ 0.7495）。
+ * 格子比圖大出來的部分是白的，圖在裡面上下置中。那是他版面的一部分，不是沒填滿。
+ *
+ * 所以照片框寫死 4:3：259px 寬 → 194px 高，兩張都一樣。
+ */
+.ps-photo {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/**
+ * ⚠️ 圖一定要用「絕對定位塞在一個框裡」，不可以讓 <img> 自己撐高度。
+ *
+ * 實測（2026-08-11）：讓 <img> 當 flex item、靠 align-self: stretch 拉高，
+ * 遇到直式照片會整個爆掉 —— 一張 400×1600 的圖，寬度被定成 240px 之後
+ * 它的「應有高度」是 960px，於是反過來把整列撐高。
+ * 整張表從 901px 變成 3014px，會印成三頁，而螢幕上看起來只是「照片有點大」。
+ *
+ * 現在框的高度由 aspect-ratio 從寬度算出來，圖 absolute inset: 0，
+ * 兩層都不吃圖的原始尺寸，直式橫式進來都一樣安全。
+ */
+.ps-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.ps-photo-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ps-plan {
+  display: flex;
+  flex-direction: column;
+}
+
+.ps-plan figcaption {
+  flex: none;
+  font-size: 8.5pt;
+  text-align: center;
+  padding: 3px 5px;
+  border-bottom: 1px solid #000;
+  color: #333;
+}
+
+.ps-plan-box {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ps-plan-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* 格局圖要看得到全部，不能像照片那樣裁切 */
+  object-fit: contain;
+}
+
+/* ---- 頁尾 ---- */
+
+/**
+ * 頁尾照範本排：上面一條粗的墨綠線，兩行字**各自撐滿整行寬度**。
+ *
+ * 那兩行不是置中而是左右對齊到邊（第二行字比較少，所以字距看起來特別開）——
+ * 量他的成品是這樣，而這一段是法定必載的經紀人資料，排法跟他手上那疊一致比較好認。
+ */
+.ps-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 14px 7px;
+  font-size: 9.5pt;
+  color: #000;
+  border-top: 3px solid #2d572d;
+}
+
+.ps-foot span {
+  text-align: justify;
+  /* 最後一行也要對齊到邊，不然整行會塌回靠左 */
+  text-align-last: justify;
+}
+
+@media (max-width: 900px) {
+  /* 手機上先讓它能看，列印的樣子以桌機為準。
+     ⚠️ 量版面高度時一定要先關掉這一段，不然量到的不是列印時的樣子。 */
+  .ps-sheet,
+  .ps-bar {
+    width: 100%;
+  }
+}
+
+.report-blocked {
+  font-size: 13px;
+  color: #9a6a1f;
+  background: #fdf4e7;
+  border: 1px solid #e8d5b5;
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+
+.report-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: min(1180px, 100%);
+  margin: 0 auto 20px;
+  padding: 20px 20px 0;
+}
+
+@media (max-width: 640px) {
+  .ps-sheet {
+    width: 100%;
+    font-size: 9pt;
+  }
+
+  .ps-two {
+    grid-template-columns: 1fr;
+  }
+
+  .survey-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .survey-progress,
+  .survey-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ---- 物調表：照片上傳 ---- */
+
+.survey-photos {
+  background: var(--a-card);
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius);
+  padding: 22px 24px;
+  margin-bottom: 26px;
+}
+
+.survey-photos h2 {
+  font-size: 15px;
+  color: var(--a-muted);
+  font-weight: 600;
+  margin: 0 0 6px;
+  letter-spacing: 0.08em;
+}
+
+.survey-photos-note {
+  margin: 0 0 16px;
+  font-size: 12.5px;
+  color: var(--a-muted);
+  line-height: 1.7;
+}
+
+.survey-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.survey-photo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.survey-photo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.survey-photo-head b {
+  font-size: 13.5px;
+  color: var(--a-ink);
+}
+
+/* 整格就是上傳按鈕。手機上一根手指按得到才好用。 */
+.survey-photo-drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border: 2px dashed var(--a-line-strong);
+  border-radius: var(--a-radius-sm);
+  background: var(--a-inset);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.survey-photo[data-has="true"] .survey-photo-drop {
+  border-style: solid;
+  border-color: var(--gold-500);
+}
+
+.survey-photo-drop:hover {
+  border-color: var(--gold-500);
+}
+
+.survey-photo-drop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 檔案輸入框藏起來但留在版面上 —— display:none 時 Safari 有時候不轉點擊。 */
+.survey-photo-drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.survey-photo-empty {
+  font-size: 13px;
+  color: var(--a-muted);
+}
+
+.survey-photo-hint {
+  font-size: 11.5px;
+  color: var(--a-muted);
+  line-height: 1.6;
+}
+
 @media print {
   /* 列印時只留單子本身：工具列、頁面背景、外框都拿掉。 */
   .no-print {
@@ -3161,9 +5391,53 @@ a {
     border-color: #999;
   }
 
+  /**
+   * 物調表：整張表就是要印的東西，陰影與外距都拿掉，讓它自己撐滿版面。
+   *
+   * ⚠️ **上下要置中**（2026-08-11 彥坤指定）。這張表比 A4 短一截，
+   * 不置中的話會整個靠上、底下空掉一大條，看起來像印壞了。
+   *
+   * 靠 `min-height: 100vh` ＋ `justify-content: center` ——
+   * 列印時 `vh` 算的是「一頁扣掉 @page margin 之後的高度」，正是我們要的基準。
+   * 內容比一頁高的時候容器會自己長高，置中就自動失效、從頂端開始排，
+   * 所以不會發生「太長反而被切掉上緣」這種事。
+   */
+  .ps-page {
+    background: #fff;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .ps-sheet {
+    width: 100%;
+    box-shadow: none;
+  }
+
+  /* 列印時強制保留底色與圖片。少了這行，金色表頭、灰帶、照片會整片變白，
+     整張表會塌成一堆看不出分區的文字 —— 而且只有真的印出來才看得到。 */
+  .ps-head,
+  .ps-gap,
+  /* ⚠️ 車位那一橫欄也是灰底，漏了它印出來就只剩上下兩條線。 */
+  .ps-strip,
+  .ps-photo-frame img,
+  .ps-plan-box img {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* 一個區塊（資料＋旁邊那張照片）不要被切成兩半。 */
+  .ps-band {
+    break-inside: avoid;
+  }
+
   @page {
     size: A4;
-    margin: 14mm;
+    /* 8mm 是照他範本量的（他那張約 6.5mm），比他保守一點是為了避開
+       有些印表機四周印不到的死區。⚠️ 改回 14mm 的話整張表會小一號。 */
+    margin: 8mm;
   }
 }
 
@@ -4265,4 +6539,692 @@ a {
 .calendar-card .button,
 .calendar-card .button-secondary {
   justify-self: start;
+}
+
+/* 裝擴充功能的四步。 */
+.post-install-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.post-install-steps li {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.post-install code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #f3ede4;
+  font-size: 12.5px;
+}
+
+.post-install .post-copy {
+  margin-left: 8px;
+}
+
+/* 照片排序（2026-09-14）：整張可以拖，拖到哪一張上面那一張就亮框。平板拖不動的時候用 ← →。 */
+.post-gallery-item[draggable="true"] {
+  cursor: grab;
+}
+
+.post-gallery-item[data-dragging="true"] {
+  opacity: 0.4;
+}
+
+.post-gallery-item[data-over="true"] img {
+  outline: 3px solid var(--gold-500);
+  outline-offset: 2px;
+}
+
+.post-gallery-item[data-fixed] {
+  opacity: 0.85;
+}
+
+.post-gallery-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.post-gallery-actions .button-ghost {
+  padding: 2px 6px;
+}
+
+.post-photo-saved {
+  margin: 0;
+  font-size: 12.5px;
+  color: #3d6b4f;
+}
+
+/* =============================================================
+   2026-10-24　首頁改版（參考 muyirealty.com.tw 的結構，不抄它的視覺）
+
+   新增三塊：hero 底下的降摩擦小字、客戶的處境、成交實績。
+   順便把首頁的表情符號圖示換成線條圖（SiteIcon），後台 2026-08-08
+   就換掉了，只剩對外的首頁還掛著 —— 客戶看到的那一面反而最廉價。
+
+   ⚠️ 新增樣式一律吃變數、不要寫死色碼（底下 .theme-latte 那段才接得住）。
+      尤其不要出現「底色吃變數、文字色寫死 #fff」—— 這個專案已經踩過兩次。
+   ============================================================= */
+
+/* ---- 線條圖示 ---- */
+/* 原本這兩個 class 裝的是表情符號，字級就是圖的大小。
+   SiteIcon 是 1em 的 SVG，所以字級照舊有效，只要補上顏色。 */
+.landing-icon {
+  color: var(--brand-green);
+  line-height: 0;
+}
+
+.service-icon {
+  color: var(--brand-green);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.hero-badge svg {
+  font-size: 17px;
+  color: var(--brand-green);
+  flex: none;
+}
+
+.booking-facts svg {
+  font-size: 18px;
+  color: var(--brand-green);
+  flex: none;
+}
+
+/* ---- hero 底下的降摩擦小字 ---- */
+/* 「免費、不用填表、不用留全名」要跟按鈕黏在一起才有用 ——
+   它在回答按下去之前心裡那句「我還沒想清楚，現在聯絡會不會被纏著」。 */
+.hero-note {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.hero-note a {
+  color: var(--brand-green);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-note a:hover {
+  text-decoration: underline;
+}
+
+/* ---- 客戶的處境 ---- */
+.pain-section {
+  background: var(--surface);
+}
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pain-card {
+  padding: 30px 28px 32px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+}
+
+/* 編號用大字淡色，當視覺節奏用，不要讓它比標題還搶。 */
+.pain-no {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand-green);
+  opacity: 0.45;
+}
+
+.pain-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.pain-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.pain-closing {
+  margin: 36px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+/* ---- 成交實績 ---- */
+.case-section {
+  background: var(--surface-soft);
+}
+
+/* 兩欄不是三欄：這種卡片裡有三段文字，擠成三欄每段只剩兩個字寬。 */
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.case-card {
+  padding: 32px 30px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.case-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--tint-soft);
+  color: var(--brand-purple);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.case-card h3 {
+  margin: 0 0 20px;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.case-rows {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.case-rows > div {
+  display: grid;
+  grid-template-columns: 5.5em 1fr;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.case-rows dt {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--brand-green);
+}
+
+.case-rows dd {
+  margin: 0;
+  color: var(--ink-soft);
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+/* ---- 聯絡區：表單上面先給一條最短的路 ---- */
+.booking-actions-top {
+  justify-content: center;
+  margin-bottom: 34px;
+}
+
+/* ---- 溫奶茶配色的覆蓋 ---- */
+/* 卡片圓角跟著後台走（跟 .achieve-card／.service-card 同一條規則），
+   不然只有顏色像、形狀還是舊的。 */
+.theme-latte .pain-card,
+.theme-latte .case-card {
+  border-radius: var(--a-radius);
+}
+
+/* 暖白底上不畫外框是全站規則；.pain-card 的底色跟區塊底色一樣，
+   所以改用內凹底色來分層（跟 .service-card 同一個做法）。 */
+.theme-latte .pain-card {
+  background: var(--a-inset);
+  border-color: transparent;
+}
+
+.theme-latte .case-card {
+  border-color: transparent;
+}
+
+@media (max-width: 900px) {
+  .pain-grid,
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-actions-top .cta {
+    width: 100%;
+  }
+
+  /* 窄螢幕上 5.5em 的標籤欄會把內容擠成一行兩個字。 */
+  .case-rows > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* =============================================================
+   2026-10-24　市場情報（/insight）
+
+   長文的排版只有一條原則：一行不要太長。中文一行超過 40 個字，
+   眼睛跳回行首就會找錯行 —— 所以內文另外收窄，不跟著 landing-section-inner。
+   ============================================================= */
+
+.insight-head {
+  background: var(--surface);
+  padding-bottom: 0;
+}
+
+.insight-head h1 {
+  margin: 0 0 14px;
+  font-size: clamp(30px, 4vw, 44px);
+}
+
+.insight-group {
+  background: var(--surface);
+  padding-top: 56px;
+}
+
+.insight-group h2 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.insight-section {
+  background: var(--surface-soft);
+}
+
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* 整張卡片都是連結：手機上只有標題可以點是最常見的「按不到」。 */
+.insight-card {
+  display: block;
+  padding: 28px 26px 24px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease;
+}
+
+.insight-card:hover {
+  transform: translateY(-3px);
+}
+
+.insight-tag {
+  display: inline-block;
+  margin-bottom: 14px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--tint-soft);
+  color: var(--brand-purple);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.insight-card h3 {
+  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.insight-card p {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  line-height: 1.85;
+  font-size: 15px;
+}
+
+.insight-date {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.insight-more {
+  margin: 32px 0 0;
+}
+
+.insight-more a,
+.insight-crumb a {
+  color: var(--brand-green);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.insight-more a:hover,
+.insight-crumb a:hover {
+  text-decoration: underline;
+}
+
+.insight-cta {
+  background: var(--surface-soft);
+  text-align: center;
+}
+
+.insight-cta .section-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.insight-cta .booking-actions {
+  justify-content: center;
+}
+
+/* ---- 文章本文 ---- */
+.insight-article {
+  background: var(--surface);
+}
+
+/* 34em 大約是中文 34 個字一行，比 landing-section-inner 窄很多，那是刻意的。 */
+.insight-article-inner {
+  max-width: 34em;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.insight-crumb {
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+
+.insight-article h1 {
+  margin: 14px 0 10px;
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.45;
+}
+
+.insight-summary {
+  margin: 18px 0 0;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+.insight-body {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 2;
+}
+
+.insight-body h2 {
+  margin: 44px 0 14px;
+  font-size: clamp(20px, 2.2vw, 24px);
+  line-height: 1.6;
+}
+
+.insight-body p {
+  margin: 0 0 22px;
+  color: var(--ink);
+}
+
+.insight-body ul {
+  margin: 0 0 22px;
+  padding-left: 1.3em;
+}
+
+.insight-body li {
+  margin-bottom: 10px;
+}
+
+/* 重點框：整篇最想讓人記住的那一句。左邊一條綠線就夠，不要再加底色＋外框＋圖示。 */
+.insight-note {
+  margin: 0 0 24px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--brand-green);
+  background: var(--surface-soft);
+  border-radius: 0 14px 14px 0;
+  font-weight: 700;
+  line-height: 1.9;
+}
+
+.insight-foot {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid var(--line);
+}
+
+.insight-foot h2 {
+  margin: 0 0 12px;
+  font-size: clamp(20px, 2.2vw, 25px);
+}
+
+.insight-foot p {
+  margin: 0 0 24px;
+  color: var(--ink-soft);
+  line-height: 1.9;
+}
+
+/* ---- 溫奶茶配色 ---- */
+.theme-latte .insight-card,
+.theme-latte .insight-summary,
+.theme-latte .insight-note {
+  border-radius: var(--a-radius);
+}
+
+.theme-latte .insight-note {
+  border-radius: 0 var(--a-radius) var(--a-radius) 0;
+}
+
+.theme-latte .insight-card {
+  border-color: transparent;
+}
+
+.theme-latte .insight-summary,
+.theme-latte .insight-note {
+  background: var(--a-inset);
+}
+
+@media (max-width: 900px) {
+  .insight-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .insight-cta .booking-actions .cta,
+  .insight-foot .booking-actions .cta {
+    width: 100%;
+  }
+}
+
+/* 自動配對的買方清單 */
+.buyer-toolbar {
+  margin-bottom: 14px;
+}
+
+.buyer-block {
+  margin-bottom: 18px;
+}
+
+.buyer-matches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.buyer-matches li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--a-line);
+}
+
+.buyer-matches li[data-off="true"] {
+  opacity: 0.6;
+}
+
+.buyer-matches img,
+.buyer-nophoto {
+  width: 112px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: var(--a-radius-sm);
+  background: var(--a-inset);
+}
+
+.buyer-match-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.buyer-match-main > a {
+  color: inherit;
+  font-weight: 800;
+}
+
+.buyer-match-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.buyer-match-side b {
+  font-size: 18px;
+  color: var(--gold-500);
+}
+
+.buyer-match-side a {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-500);
+}
+
+@media (max-width: 640px) {
+  .buyer-matches li {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .buyer-matches img,
+  .buyer-nophoto {
+    width: 76px;
+    height: 60px;
+  }
+
+  .buyer-match-side {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+}
+
+/* ---------------------------------------------------------------
+   後台品牌色（2026-12-15，彥坤指定「後台也依新版官網的風格」，預覽確認後套用）
+   配色、字體、圓角跟新版官網一致：奶油白底、鼠尾草綠、深森林綠、灰褐棕，圓體字。
+   正本：knowledge/品牌素材/阿坤個人品牌視覺設計規範V1.0.md
+
+   只掛在 /admin 的外框（src/app/admin/layout.tsx 的 theme-latte theme-akun）。
+   /tour 買方頁、/card 名片、/old-home 仍是原本的暖奶茶配色，不受影響。
+   寫在檔案最後面、跟 .theme-latte 同一層，所以靠順序蓋掉它的變數。
+   要退回：拿掉 layout.tsx 裡的 theme-akun，這一段就不會被用到。
+   --------------------------------------------------------------- */
+.theme-akun {
+  --font: "Huninn", "jf-openhuninn", "Hiragino Maru Gothic ProN", "PingFang TC", "Noto Sans TC", sans-serif;
+  font-family: var(--font);
+  background: var(--a-bg);
+
+  --a-bg: #f7f0e5;
+  --a-card: #fcfaf6;
+  --a-inset: #f0e8da;
+  --a-line: #e4dccb;
+  --a-line-strong: #d8d1c3;
+  --a-ink: #30382c;
+  --a-muted: #69604a;
+  --a-accent-soft: #e8ebdf;
+  --a-radius: 18px;
+  --a-radius-sm: 12px;
+
+  --gold-500: #4d5440;
+  --gold-400: #343b2c;
+  --gold-on-dark: #4d5440;
+  --teal-600: #4d5440;
+  --green-600: #4d5440;
+  --line: #e4dccb;
+  --ink: #30382c;
+  --ink-soft: #69604a;
+  --surface: #fcfaf6;
+  --surface-soft: #f7f0e5;
+  --navy-800: #30382c;
+  --navy-700: #d8d1c3;
+  --navy-950: #f7f0e5;
+
+  --brand-green: #4d5440;
+  --brand-green-deep: #343b2c;
+  --brand-purple: #30382c;
+  --tint-soft: #f0e8da;
+  --ok-soft: #e8ebdf;
+  --placeholder: #9a9078;
+  --footer-bg: #4d5440;
+  --topbar-bg: #fcfaf6;
+  --topbar-ink: #30382c;
+  --topbar-ink-soft: #69604a;
+  --topbar-hover: #e8ebdf;
+}
+
+/* 按鈕：品牌規範是 10px 圓角的實心深綠，不再用藥丸形。 */
+.theme-akun .button,
+.theme-akun .button-secondary,
+.theme-akun .button-danger,
+.theme-akun .icon-button {
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.theme-akun .button-secondary {
+  background: #e8ebdf;
+  color: #4d5440;
+}
+
+.theme-akun .button-secondary:hover {
+  background: #dadbc6;
+}
+
+.theme-akun .post-photo-saved {
+  color: #4d5440;
+}
+
+/* 後台導覽列：用品牌房子標誌取代原本的小圓點。 */
+.console-logo {
+  display: none;
+}
+
+.theme-akun .console-dot {
+  display: none;
+}
+
+.theme-akun .console-logo {
+  display: block;
+  height: 36px;
+  width: auto;
 }

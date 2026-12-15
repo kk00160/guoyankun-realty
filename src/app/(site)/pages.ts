@@ -20,4 +20,4 @@ export const SITE_PAGES: SitePage[] = [
 ];
 
 /** 591 我的店舖網址。還沒提供，空字串時「前往591」按鈕會是停用狀態。 */
-export const STORE_591_URL = "";
+export const STORE_591_URL = "https://www.591.com.tw/broker31188";

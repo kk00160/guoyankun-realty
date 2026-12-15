@@ -11,10 +11,6 @@ export default function SiteFooter() {
         <p>
           電話：{PROFILE.phone} ｜ LINE：kk00160
         </p>
-        <p>服務區域：台南市各區，專營東橋重劃區</p>
-        <p>
-          <Link href="/card">電子名片</Link>
-        </p>
       </footer>
       <div className="nw-dock">
         <Link className="nw-btn nw-btn-sub" href="/">

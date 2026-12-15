@@ -141,7 +141,7 @@ export default function ContactForm() {
           id="lead-message"
           name="message"
           rows={4}
-          placeholder="例如：想看東橋重劃區三房、預算 1200 萬內（選填）"
+          placeholder="例如：東橋重劃區 OO 路想賣，想先知道行情（選填）"
         />
       </div>
 
@@ -152,7 +152,7 @@ export default function ContactForm() {
         <input id="lead-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <button type="submit" className="lead-submit">送出預約</button>
+      <button type="submit" className="lead-submit">送出並加 LINE 給我</button>
 
       {summary && (
         <div className="lead-result" role="status">

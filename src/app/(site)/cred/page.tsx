@@ -22,6 +22,23 @@ export default function CredPage() {
       />
       <section className="nw-block">
         <div className="nw-wrap">
+          <h2>成交紀錄</h2>
+          {/* 數字由本人提供（2026-12-16）。每年要更新時改這裡。 */}
+          <p className="nw-lead">統計截至民國 115 年 12 月。</p>
+          <div className="nw-grid2">
+            <article className="nw-card">
+              <span className="nw-tag">106 年至今</span>
+              <h3>累計成交 125 間</h3>
+            </article>
+            <article className="nw-card">
+              <span className="nw-tag">115 年</span>
+              <h3>今年成交 20 間</h3>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section className="nw-block">
+        <div className="nw-wrap">
           <h2>獎項與經驗</h2>
           <p className="nw-lead">專業服務水準，由業界與在地公會肯定。</p>
           <div className="nw-grid3">

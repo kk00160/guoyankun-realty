@@ -91,6 +91,14 @@ export default function FanMenu() {
           <text className="nw-s" x={lab.lx} y={lab.ly + 30}>
             {page.sub}
           </text>
+          {/* 「進入」按鈕：讓人一看就知道這格可以點。手機沒有副標，按鈕上移補位（見 site.css）。 */}
+          <g className="nw-go" style={{ transformOrigin: `${lab.lx}px ${lab.ly + 61}px` }}>
+            <rect x={lab.lx - 70} y={lab.ly + 40} width="140" height="42" rx="21" />
+            <text x={lab.lx} y={lab.ly + 69}>
+              進入 →
+            </text>
+          </g>
+          <circle className="nw-ring" cx={bx} cy={by} r="24" />
           <circle cx={bx} cy={by} r="24" fill="#4D5440" stroke="#FCFAF6" strokeWidth="3" />
           <text className="nw-n" x={bx} y={by + 7}>
             {`0${i + 1}`}

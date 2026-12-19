@@ -14,6 +14,9 @@ export default function HomePage() {
   return (
     <main>
       <div className="nw-hero">
+        <p className="nw-hint">
+          請點選下方任一格，進入你想了解的內容 <span className="nw-bob" aria-hidden="true">↓</span>
+        </p>
         <FanMenu />
         <div className="nw-headline">
           <h1>買賣房子是重大的事情</h1>
